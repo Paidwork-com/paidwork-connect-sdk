@@ -19,9 +19,9 @@ Send your app for approval under [Connect](https://ads.paidwork.com/connect-app)
 
 ## 1. In your app
 
-| Platform | Folder | Install today, from this repository |
+| Platform | Folder | Install |
 |---|---|---|
-| Flutter | [flutter](flutter) | git dependency, see below |
+| Flutter | [flutter](flutter) | [pub.dev](https://pub.dev/packages/paidwork_connect), see below |
 | Android | [android](android) | JitPack `com.github.Paidwork-com.paidwork-connect-sdk:android:1.0.0` |
 | iOS | [ios](ios) | Swift Package Manager, this repository's address |
 | Unity | [unity](unity) | Package Manager, git URL |
@@ -32,11 +32,7 @@ Send your app for approval under [Connect](https://ads.paidwork.com/connect-app)
 
 ```yaml
 dependencies:
-  paidwork_connect:
-    git:
-      url: https://github.com/Paidwork-com/paidwork-connect-sdk.git
-      path: flutter
-      ref: 1.0.0
+  paidwork_connect: ^1.0.0
 ```
 
 ```dart
@@ -214,7 +210,7 @@ var call = PaidworkConnect.VerifyCall(body, Request.Headers["Paidwork-Signature"
 
 ```ruby
 # Gemfile
-gem "paidwork-connect", git: "https://github.com/Paidwork-com/paidwork-connect-sdk", tag: "1.0.0", glob: "ruby/*.gemspec"
+gem "paidwork-connect"
 
 call = PaidworkConnect.verify_call(request.raw_post, request.headers["Paidwork-Signature"], secret) # raises InvalidCall
 ```

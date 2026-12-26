@@ -1,12 +1,15 @@
 name: paidwork_connect
 description: Paidwork Connect for Flutter. A button in your app that lets people connect a Paidwork account and get your reward.
-version: 1.0.1
+version: 1.0.2
 homepage: https://ads.paidwork.com/connect
 repository: https://github.com/Paidwork-com/paidwork-connect-sdk/tree/main/flutter
 issue_tracker: https://github.com/Paidwork-com/paidwork-connect-sdk/issues
 topics:
   - monetization
   - rewards
+screenshots:
+  - description: Paidwork logo.
+    path: doc/logo.png
 
 environment:
   sdk: ^3.4.0

@@ -1,5 +1,9 @@
 # Changelog
 
+## Flutter 1.0.2 (2026-12-26)
+
+- The Paidwork logo on pub.dev. No change in the code.
+
 ## Flutter 1.0.1 (2026-12-26)
 
 - An example app. No change in how the package works.

@@ -25,8 +25,8 @@ Send your app for approval under [Connect](https://ads.paidwork.com/connect-app)
 | Android | [android](android) | JitPack `com.github.Paidwork-com.paidwork-connect-sdk:android:1.0.0` |
 | iOS | [ios](ios) | Swift Package Manager, this repository's address |
 | Unity | [unity](unity) | Package Manager, git URL |
-| React Native | [js](js) | copy the folder, or npm once it is published |
-| Web | [js](js) | jsDelivr, see below |
+| React Native | [js](js) | npm `paidwork-connect` |
+| Web | [js](js) | npm `paidwork-connect` or jsDelivr, see below |
 
 **Flutter**
 
@@ -78,7 +78,7 @@ using Paidwork.Connect;
 public void OnConnectButton() => PaidworkConnect.Open("blockfox", player.Id);
 ```
 
-**React Native**
+**React Native**: `npm install paidwork-connect`
 
 ```js
 import { openConnect } from 'paidwork-connect/react-native';
@@ -123,7 +123,7 @@ Ignore events you do not know: new ones may be added.
 
 Pass the **raw request body**, not parsed JSON, and keep the secret on the server.
 
-**Node.js** ([js](js))
+**Node.js** ([js](js)): `npm install paidwork-connect`
 
 ```js
 import express from 'express';
@@ -163,7 +163,7 @@ Install: `composer require paidwork/connect`.
 **Python** ([python](python), 3.10 and later)
 
 ```
-pip install "git+https://github.com/Paidwork-com/paidwork-connect-sdk@1.0.0#subdirectory=python"
+pip install paidwork-connect
 ```
 
 ```python
@@ -200,13 +200,13 @@ if errors.Is(err, paidworkconnect.ErrInvalidCall) {
 Call call = Call.verify(body, request.getHeader("Paidwork-Signature"), secret); // throws InvalidCallException
 ```
 
-**C#** ([dotnet](dotnet), .NET 8 and later)
+**C#** ([dotnet](dotnet), .NET 8 and later): `dotnet add package Paidwork.Connect`
 
 ```csharp
 var call = PaidworkConnect.VerifyCall(body, Request.Headers["Paidwork-Signature"], secret); // throws InvalidCallException
 ```
 
-**Ruby** ([ruby](ruby), 3.0 and later)
+**Ruby** ([ruby](ruby), 3.0 and later): `gem install paidwork-connect`
 
 ```ruby
 # Gemfile

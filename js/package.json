@@ -1,6 +1,6 @@
 {
   "name": "paidwork-connect",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Paidwork Connect for websites, React Native and Node.js servers: open the connect page, verify signed calls.",
   "type": "module",
   "main": "./index.js",

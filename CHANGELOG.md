@@ -1,5 +1,9 @@
 # Changelog
 
+## Flutter 1.0.1 (2026-12-26)
+
+- An example app. No change in how the package works.
+
 ## npm 1.0.1 (2026-12-26)
 
 - How to install, in the description of the npm package. No change in the code.

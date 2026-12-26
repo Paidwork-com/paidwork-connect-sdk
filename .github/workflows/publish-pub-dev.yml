@@ -1,0 +1,31 @@
+# Publishes the Flutter package. Push a tag such as flutter/v1.0.1 with the same version as flutter/pubspec.yaml.
+# No keys are stored: pub.dev trusts this repository and tags like flutter/v{{version}}.
+name: publish to pub.dev
+
+on:
+  push:
+    tags: ["flutter/v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: git clone --depth 1 --branch stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter" && echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: The tag has the version of the package
+        run: grep -qx "version: ${GITHUB_REF_NAME#flutter/v}" pubspec.yaml
+        working-directory: flutter
+      - run: flutter pub get && dart format --output=none --set-exit-if-changed . && flutter analyze && flutter test && (cd example && flutter test)
+        working-directory: flutter
+
+  publish:
+    needs: test
+    permissions:
+      contents: read
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: flutter

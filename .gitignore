@@ -16,3 +16,4 @@ bin/
 obj/
 .dart_tool/
 flutter/pubspec.lock
+flutter/example/pubspec.lock

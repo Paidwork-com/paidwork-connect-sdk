@@ -21,11 +21,13 @@ class _Launcher extends UrlLauncherPlatform {
 
 void main() {
   test('links', () {
-    final spec = jsonDecode(File('../spec/vectors.json').readAsStringSync()) as Map<String, dynamic>;
+    final spec = jsonDecode(File('../spec/vectors.json').readAsStringSync())
+        as Map<String, dynamic>;
     final links = (spec['links'] as List).cast<Map<String, dynamic>>();
     expect(links.length, greaterThan(10));
     for (final l in links) {
-      Uri run() => PaidworkConnect(l['app'] as String).link(l['player'] as String);
+      Uri run() =>
+          PaidworkConnect(l['app'] as String).link(l['player'] as String);
       if (l['url'] == null) {
         expect(run, throwsArgumentError, reason: '$l');
       } else {
@@ -38,6 +40,11 @@ void main() {
     final launcher = _Launcher();
     UrlLauncherPlatform.instance = launcher;
     expect(await const PaidworkConnect('blockfox').open('88120'), isTrue);
-    expect(launcher.opened, [('https://www.paidwork.com/connect/blockfox?player=88120', PreferredLaunchMode.externalApplication)]);
+    expect(launcher.opened, [
+      (
+        'https://www.paidwork.com/connect/blockfox?player=88120',
+        PreferredLaunchMode.externalApplication
+      )
+    ]);
   });
 }

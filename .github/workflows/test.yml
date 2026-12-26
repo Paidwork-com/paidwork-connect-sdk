@@ -84,7 +84,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: git clone --depth 1 --branch stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter" && echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      - run: flutter pub get && flutter analyze && flutter test && dart pub publish --dry-run
+      - run: flutter pub get && dart format --output=none --set-exit-if-changed . && flutter analyze && flutter test && (cd example && flutter test) && dart pub publish --dry-run
         working-directory: flutter
 
   swift:

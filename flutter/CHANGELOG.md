@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-26)
+
+- An example app. No change in how the package works.
+
 ## 1.0.0 (2026-12-26)
 
 - First version. Apps: Flutter, Android, iOS, Unity, React Native, web. Servers: Node.js, PHP, Python, Go, Java, .NET, Ruby.

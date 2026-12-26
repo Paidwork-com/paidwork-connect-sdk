@@ -20,14 +20,17 @@ class PaidworkConnect {
   /// Throws an [ArgumentError] when the app or the player cannot be used.
   Uri link(String player) {
     if (!_app.hasMatch(app)) {
-      throw ArgumentError.value(app, 'app', 'copy it from your link, for example "blockfox"');
+      throw ArgumentError.value(
+          app, 'app', 'copy it from your link, for example "blockfox"');
     }
     if (!_player.hasMatch(player)) {
-      throw ArgumentError.value(player, 'player', 'use 1-100 letters, digits and _ . : -');
+      throw ArgumentError.value(
+          player, 'player', 'use 1-100 letters, digits and _ . : -');
     }
     return Uri.parse('https://www.paidwork.com/connect/$app?player=$player');
   }
 
   /// Opens the connect page in the browser. False when it could not be opened.
-  Future<bool> open(String player) => launchUrl(link(player), mode: LaunchMode.externalApplication);
+  Future<bool> open(String player) =>
+      launchUrl(link(player), mode: LaunchMode.externalApplication);
 }

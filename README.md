@@ -162,7 +162,7 @@ if ($call->event === 'connected') {
 }
 ```
 
-Until the package is on Packagist, add this repository to `composer.json`: `"repositories": [{"type": "vcs", "url": "https://github.com/Paidwork-com/paidwork-connect-sdk"}]`, then `composer require paidwork/connect`.
+Install: `composer require paidwork/connect`.
 
 **Python** ([python](python), 3.10 and later)
 

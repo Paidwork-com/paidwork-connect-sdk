@@ -1,0 +1,69 @@
+# Publishes one package. Run by hand: Actions > publish > Run workflow. No keys are stored: every registry trusts this workflow.
+name: publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      registry:
+        description: Where to publish
+        required: true
+        type: choice
+        options: [npm, pypi, nuget, rubygems]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  npm:
+    if: inputs.registry == 'npm'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: node --test && npm publish --access public
+        working-directory: js
+
+  pypi:
+    if: inputs.registry == 'pypi'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - run: pip install build && pip install ./python && python -m unittest discover -s python/tests && python -m build python
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist
+
+  nuget:
+    if: inputs.registry == 'nuget'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: dotnet run --project dotnet/tests && dotnet pack dotnet/src -c Release -o out
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: paidwork
+      - run: dotnet nuget push out/*.nupkg --api-key "$KEY" --source https://api.nuget.org/v3/index.json
+        env:
+          KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+
+  rubygems:
+    if: inputs.registry == 'rubygems'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - run: ruby test/test_all.rb && gem build paidwork-connect.gemspec
+        working-directory: ruby
+      - uses: rubygems/configure-rubygems-credentials@main
+      - run: gem push paidwork-connect-*.gem
+        working-directory: ruby

@@ -1,6 +1,18 @@
 # Paidwork Connect SDK
 
 [![tests](https://github.com/Paidwork-com/paidwork-connect-sdk/actions/workflows/test.yml/badge.svg)](https://github.com/Paidwork-com/paidwork-connect-sdk/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/github/license/Paidwork-com/paidwork-connect-sdk)](https://github.com/Paidwork-com/paidwork-connect-sdk/blob/main/LICENSE)
+
+[![pub.dev](https://img.shields.io/pub/v/paidwork_connect?label=pub.dev&logo=flutter&logoColor=white)](https://pub.dev/packages/paidwork_connect)
+[![JitPack](https://img.shields.io/jitpack/version/com.github.Paidwork-com/paidwork-connect-sdk?label=JitPack&logo=android&logoColor=white)](https://jitpack.io/#Paidwork-com/paidwork-connect-sdk)
+[![Swift Package Manager](https://img.shields.io/badge/Swift%20Package%20Manager-iOS%2013%2B-F05138?logo=swift&logoColor=white)](https://github.com/Paidwork-com/paidwork-connect-sdk#1-in-your-app)
+[![Unity](https://img.shields.io/badge/Unity-2021.3%2B-222222?logo=unity&logoColor=white)](https://github.com/Paidwork-com/paidwork-connect-sdk#1-in-your-app)
+[![npm](https://img.shields.io/npm/v/paidwork-connect?label=npm&logo=npm&logoColor=white)](https://www.npmjs.com/package/paidwork-connect)
+[![Packagist](https://img.shields.io/packagist/v/paidwork/connect?label=Packagist&logo=php&logoColor=white)](https://packagist.org/packages/paidwork/connect)
+[![PyPI](https://img.shields.io/pypi/v/paidwork-connect?label=PyPI&logo=python&logoColor=white)](https://pypi.org/project/paidwork-connect/)
+[![Go](https://img.shields.io/badge/Go-reference-00ADD8?logo=go&logoColor=white)](https://pkg.go.dev/github.com/Paidwork-com/paidwork-connect-sdk/go)
+[![NuGet](https://img.shields.io/nuget/v/Paidwork.Connect?label=NuGet&logo=nuget&logoColor=white)](https://www.nuget.org/packages/Paidwork.Connect)
+[![RubyGems](https://img.shields.io/gem/v/paidwork-connect?label=RubyGems&logo=rubygems&logoColor=white)](https://rubygems.org/gems/paidwork-connect)
 
 Add one button to your app or game. People connect a [Paidwork](https://www.paidwork.com) account and get your reward, and you are paid for each new person who becomes active: $2.00, $0.80 or $0.30 by country, as Paidwork Ads balance. [How it works and who can join](https://ads.paidwork.com/connect).
 
@@ -216,6 +228,10 @@ call = PaidworkConnect.verify_call(request.raw_post, request.headers["Paidwork-S
 ```
 
 **Another language:** the header is `Paidwork-Signature: t=<unix time>,v1=<hex>`, where `v1` is the HMAC-SHA256 of `t + "." + body` with your secret. Compare in constant time and refuse calls more than 5 minutes old. [spec/vectors.json](spec/vectors.json) has cases to test against; every language here is tested with the same file.
+
+## More from Paidwork
+
+[Paidwork Ads MCP server](https://github.com/Paidwork-com/paidwork-ads-mcp): let an AI agent pay real people to test, compare, label or visit.
 
 ## Help
 

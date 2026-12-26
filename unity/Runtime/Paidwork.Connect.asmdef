@@ -1,0 +1,10 @@
+{
+    "name": "Paidwork.Connect",
+    "rootNamespace": "Paidwork.Connect",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "autoReferenced": true,
+    "noEngineReferences": false
+}

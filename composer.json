@@ -1,0 +1,12 @@
+{
+    "name": "paidwork/connect",
+    "description": "Paidwork Connect for PHP servers: verify signed calls, build connect links.",
+    "type": "library",
+    "keywords": ["paidwork", "connect", "rewards", "webhook"],
+    "homepage": "https://ads.paidwork.com/connect",
+    "license": "MIT",
+    "require": { "php": ">=8.1", "ext-hash": "*", "ext-json": "*" },
+    "autoload": { "psr-4": { "Paidwork\\Connect\\": "php/src/" } },
+    "scripts": { "test": "php php/tests/run.php" },
+    "archive": { "exclude": ["/*", "!/php", "/php/tests", "!/composer.json", "!/LICENSE", "!/README.md"] }
+}

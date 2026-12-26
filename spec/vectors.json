@@ -1,0 +1,234 @@
+{
+    "about": "Shared by the tests of every language. The secret is made up.",
+    "secret": "made-up-secret-for-tests",
+    "now": 1798288200,
+    "calls": [
+        {
+            "name": "connected",
+            "body": "{\"event\":\"connected\",\"player\":\"88120\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "t=1798288200,v1=e579eecfecdaf952cf256bc8e04e634445cbd835e596f18998b9e5fd079d98a6",
+            "valid": true,
+            "event": "connected",
+            "player": "88120"
+        },
+        {
+            "name": "active",
+            "body": "{\"event\":\"active\",\"player\":\"88120\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "t=1798288200,v1=c7d88a89a545e188f411231ed1cb5cc0e90f8045a52a68b3feb59b4256f4339e",
+            "valid": true,
+            "event": "active",
+            "player": "88120"
+        },
+        {
+            "name": "disconnected",
+            "body": "{\"event\":\"disconnected\",\"player\":\"88120\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "t=1798288200,v1=3df391ce775f7f08a87bdee4434af565d2a7c7e7bfdcfbc5d07be27fb52872e3",
+            "valid": true,
+            "event": "disconnected",
+            "player": "88120"
+        },
+        {
+            "name": "test call",
+            "body": "{\"event\":\"test\",\"player\":\"test\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "t=1798288200,v1=b64f2f2aaa876aa7f1c67905eed6b13fba61f781a83a26dc5978f4b02340b8c7",
+            "valid": true,
+            "event": "test",
+            "player": "test"
+        },
+        {
+            "name": "an event added later is passed on",
+            "body": "{\"event\":\"something_new\",\"player\":\"88120\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "t=1798288200,v1=ae02856577c3de40dc71bb6e6e19f94968194e9087a483245ea2c98107aa868e",
+            "valid": true,
+            "event": "something_new",
+            "player": "88120"
+        },
+        {
+            "name": "player with every allowed sign",
+            "body": "{\"event\":\"connected\",\"player\":\"a_B.c:9-Z\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "t=1798288200,v1=5d9fbb1c6e2a908559f730b51be70f8024747f08353879274a66616d24347b5c",
+            "valid": true,
+            "event": "connected",
+            "player": "a_B.c:9-Z"
+        },
+        {
+            "name": "300 seconds old",
+            "body": "{\"event\":\"connected\",\"player\":\"88120\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "t=1798287900,v1=c2745dca6edc3fd765bbe354d1cb4c35cc9f6408f2dfcfe22fb50bb76ccb6210",
+            "valid": true,
+            "event": "connected",
+            "player": "88120"
+        },
+        {
+            "name": "301 seconds old",
+            "body": "{\"event\":\"connected\",\"player\":\"88120\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "t=1798287899,v1=5f4216fcfeb475713f6be8ff8e9238a0cff426753982b0cf111c2b7de2116509",
+            "valid": false
+        },
+        {
+            "name": "301 seconds in the future",
+            "body": "{\"event\":\"connected\",\"player\":\"88120\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "t=1798288501,v1=9bb0390c51d9ece85bf531b818ceb9717e32c25b740dd06421e5be8fa5c05250",
+            "valid": false
+        },
+        {
+            "name": "another secret",
+            "body": "{\"event\":\"connected\",\"player\":\"88120\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "t=1798288200,v1=b62dd8176d6e6c1ca604d396d27de7a58c786d3070ced35be64925d33d48fe58",
+            "valid": false
+        },
+        {
+            "name": "body changed after signing",
+            "body": "{\"event\":\"connected\",\"player\":\"99999\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "t=1798288200,v1=e579eecfecdaf952cf256bc8e04e634445cbd835e596f18998b9e5fd079d98a6",
+            "valid": false
+        },
+        {
+            "name": "time changed after signing",
+            "body": "{\"event\":\"connected\",\"player\":\"88120\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "t=1798288201,v1=e579eecfecdaf952cf256bc8e04e634445cbd835e596f18998b9e5fd079d98a6",
+            "valid": false
+        },
+        {
+            "name": "no signature",
+            "body": "{\"event\":\"connected\",\"player\":\"88120\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "",
+            "valid": false
+        },
+        {
+            "name": "not a signature",
+            "body": "{\"event\":\"connected\",\"player\":\"88120\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "hello",
+            "valid": false
+        },
+        {
+            "name": "signature cut short",
+            "body": "{\"event\":\"connected\",\"player\":\"88120\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "t=1798288200,v1=e579eecfecdaf952cf256bc8e04e634445cbd835e596f18998b9e5fd079d98a",
+            "valid": false
+        },
+        {
+            "name": "text after the signature",
+            "body": "{\"event\":\"connected\",\"player\":\"88120\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "t=1798288200,v1=e579eecfecdaf952cf256bc8e04e634445cbd835e596f18998b9e5fd079d98a6\n",
+            "valid": false
+        },
+        {
+            "name": "time too large for a number",
+            "body": "{\"event\":\"connected\",\"player\":\"88120\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\"}",
+            "signature": "t=99999999999999999999,v1=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "valid": false
+        },
+        {
+            "name": "signed, but not JSON",
+            "body": "hello",
+            "signature": "t=1798288200,v1=74aae7e04f7f955745eb9124acc45dd4200ed0b9dd7d613203e0a062edf53636",
+            "valid": false
+        },
+        {
+            "name": "signed, but a list",
+            "body": "[]",
+            "signature": "t=1798288200,v1=89dff2000900de71f295a2ed692c7002c166416ed2acd1604808e018644b2956",
+            "valid": false
+        },
+        {
+            "name": "signed, but without a player",
+            "body": "{\"event\":\"connected\"}",
+            "signature": "t=1798288200,v1=a93d439c84b122726260a8c1a73252c8d531af4889baf626fd21708bc9bc15ef",
+            "valid": false
+        },
+        {
+            "name": "signed, but the player is a number",
+            "body": "{\"event\":\"connected\",\"player\":5,\"app\":\"a\",\"time\":\"x\"}",
+            "signature": "t=1798288200,v1=a2c00f70067039a6b70baa6c16f46acd0d297fa222186a4c75b80fbcce2b9d0d",
+            "valid": false
+        }
+    ],
+    "links": [
+        {
+            "app": "blockfox",
+            "player": "88120",
+            "url": "https://www.paidwork.com/connect/blockfox?player=88120"
+        },
+        {
+            "app": "my-app-2",
+            "player": "a_B.c:9-Z",
+            "url": "https://www.paidwork.com/connect/my-app-2?player=a_B.c:9-Z"
+        },
+        {
+            "app": "blockfox",
+            "player": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "url": "https://www.paidwork.com/connect/blockfox?player=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+            "app": "blockfox",
+            "player": "",
+            "url": null
+        },
+        {
+            "app": "blockfox",
+            "player": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "url": null
+        },
+        {
+            "app": "blockfox",
+            "player": "88120\n",
+            "url": null
+        },
+        {
+            "app": "blockfox",
+            "player": "anna@example.com",
+            "url": null
+        },
+        {
+            "app": "blockfox",
+            "player": "a b",
+            "url": null
+        },
+        {
+            "app": "blockfox",
+            "player": "1&app=2",
+            "url": null
+        },
+        {
+            "app": "blockfox",
+            "player": "za\u017c\u00f3\u0142\u0107",
+            "url": null
+        },
+        {
+            "app": "blockfox",
+            "player": "\u0663",
+            "url": null
+        },
+        {
+            "app": "",
+            "player": "1",
+            "url": null
+        },
+        {
+            "app": "a",
+            "player": "1",
+            "url": null
+        },
+        {
+            "app": "Blockfox",
+            "player": "1",
+            "url": null
+        },
+        {
+            "app": "block/fox",
+            "player": "1",
+            "url": null
+        },
+        {
+            "app": "blockfox\n",
+            "player": "1",
+            "url": null
+        },
+        {
+            "app": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "player": "1",
+            "url": null
+        }
+    ]
+}

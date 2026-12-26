@@ -1,0 +1,14 @@
+{
+  "name": "com.paidwork.connect",
+  "version": "1.0.0",
+  "displayName": "Paidwork Connect",
+  "description": "A button in your game that lets players connect a Paidwork account and get your reward.",
+  "unity": "2021.3",
+  "documentationUrl": "https://ads.paidwork.com/connect",
+  "changelogUrl": "https://github.com/Paidwork-com/paidwork-connect-sdk/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/Paidwork-com/paidwork-connect-sdk/blob/main/LICENSE",
+  "license": "MIT",
+  "keywords": ["paidwork", "rewards", "monetization"],
+  "author": { "name": "Paidwork", "url": "https://ads.paidwork.com/connect" },
+  "repository": { "type": "git", "url": "https://github.com/Paidwork-com/paidwork-connect-sdk.git" }
+}

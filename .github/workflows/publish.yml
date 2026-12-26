@@ -64,6 +64,8 @@ jobs:
           ruby-version: "3.4"
       - run: ruby test/test_all.rb && gem build paidwork-connect.gemspec
         working-directory: ruby
-      - uses: rubygems/configure-rubygems-credentials@main
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
+        with:
+          owner: "259865"
       - run: gem push paidwork-connect-*.gem
         working-directory: ruby

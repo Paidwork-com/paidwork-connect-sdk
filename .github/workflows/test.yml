@@ -12,6 +12,7 @@ jobs:
   js:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         node: [20, 24]
     steps:
@@ -25,8 +26,9 @@ jobs:
   python:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python: ["3.9", "3.14"]
+        python: ["3.10", "3.15"]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6

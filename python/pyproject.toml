@@ -8,7 +8,7 @@ version = "1.0.0"
 description = "Paidwork Connect for Python servers: verify signed calls, build connect links."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 keywords = ["paidwork", "connect", "rewards", "webhook"]
 classifiers = ["Programming Language :: Python :: 3", "Typing :: Typed"]
 

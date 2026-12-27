@@ -14,7 +14,7 @@
 [![NuGet](.github/badges/nuget.svg)](https://www.nuget.org/packages/Paidwork.Connect)
 [![RubyGems](.github/badges/rubygems.svg)](https://rubygems.org/gems/paidwork-connect)
 
-Add one button to your app or game. People connect a [Paidwork](https://www.paidwork.com) account and get your reward, and you are paid for each new person who becomes active: $2.00, $0.80 or $0.30 by country, as Paidwork Ads balance. [How it works and who can join](https://ads.paidwork.com/connect).
+Add one button to your app or game. People connect a [Paidwork](https://www.paidwork.com) account and get your reward, and you are paid for each new person who becomes active: $2.00, $0.80 or $0.30 by country. Paid to your Ads balance or, from 1,000 daily active users, to your Paidwork account. [How it works and who can join](https://ads.paidwork.com/connect).
 
 It also works with the [Paidwork offerwall](https://ads.paidwork.com/offerwall): a page of games, surveys and tasks with rewards in your own currency.
 

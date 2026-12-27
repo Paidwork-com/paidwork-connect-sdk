@@ -33,6 +33,19 @@ public class CallTest {
                 Call call = Call.verify(body, signature, secret, clock);
                 assertEquals(name, c.get("event").getAsString(), call.event());
                 assertEquals(name, c.get("player").getAsString(), call.player());
+                JsonObject f = new JsonObject();
+                f.addProperty("id", call.id());
+                f.addProperty("coins", call.coins());
+                f.addProperty("currency", call.currency());
+                f.addProperty("offer", call.offer());
+                f.addProperty("offer_id", call.offerId());
+                f.addProperty("kind", call.kind());
+                f.addProperty("your_share_usd", call.yourShareUsd());
+                f.addProperty("country", call.country());
+                f.addProperty("amount", call.amount());
+                f.addProperty("reverses", call.reverses());
+                f.addProperty("test", call.test());
+                assertEquals(name, c.getAsJsonObject("fields"), f);
             } else {
                 assertThrows(name, InvalidCallException.class, () -> Call.verify(body, signature, secret, clock));
             }

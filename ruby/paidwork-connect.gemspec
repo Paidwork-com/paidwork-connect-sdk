@@ -1,6 +1,6 @@
 Gem::Specification.new do |s|
   s.name = "paidwork-connect"
-  s.version = "1.0.0"
+  s.version = "1.1.0"
   s.summary = "Paidwork Connect for Ruby servers: verify signed calls, build connect links."
   s.authors = ["Paidwork"]
   s.homepage = "https://ads.paidwork.com/connect"

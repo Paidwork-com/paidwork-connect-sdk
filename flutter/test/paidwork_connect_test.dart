@@ -32,6 +32,11 @@ void main() {
         expect(run, throwsArgumentError, reason: '$l');
       } else {
         expect(run().toString(), l['url']);
+        expect(
+            PaidworkConnect(l['app'] as String)
+                .offerwallLink(l['player'] as String)
+                .toString(),
+            (l['url'] as String).replaceFirst('/connect/', '/wall/'));
       }
     }
   });
@@ -40,9 +45,15 @@ void main() {
     final launcher = _Launcher();
     UrlLauncherPlatform.instance = launcher;
     expect(await const PaidworkConnect('blockfox').open('88120'), isTrue);
+    expect(
+        await const PaidworkConnect('blockfox').openOfferwall('88120'), isTrue);
     expect(launcher.opened, [
       (
         'https://www.paidwork.com/connect/blockfox?player=88120',
+        PreferredLaunchMode.externalApplication
+      ),
+      (
+        'https://www.paidwork.com/wall/blockfox?player=88120',
         PreferredLaunchMode.externalApplication
       )
     ]);

@@ -19,6 +19,7 @@ final class LinkTests: XCTestCase {
         for l in spec.links {
             if let url = l.url {
                 XCTAssertEqual(try PaidworkConnect.link(app: l.app, player: l.player).absoluteString, url)
+                XCTAssertEqual(try PaidworkConnect.offerwallLink(app: l.app, player: l.player).absoluteString, url.replacingOccurrences(of: "/connect/", with: "/wall/"))
             } else {
                 XCTAssertThrowsError(try PaidworkConnect.link(app: l.app, player: l.player), "\(l)")
             }

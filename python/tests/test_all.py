@@ -2,7 +2,7 @@ import json
 import pathlib
 import unittest
 
-from paidwork_connect import InvalidCall, connect_link, verify_call
+from paidwork_connect import InvalidCall, connect_link, offerwall_link, verify_call
 
 SPEC = json.loads((pathlib.Path(__file__).parents[2] / "spec" / "vectors.json").read_text("utf-8"))
 
@@ -15,6 +15,7 @@ class All(unittest.TestCase):
                     if c["valid"]:
                         call = verify_call(body, c["signature"], SPEC["secret"], now=SPEC["now"])
                         self.assertEqual((call.event, call.player), (c["event"], c["player"]))
+                        self.assertEqual({k: getattr(call, k) for k in c["fields"]}, c["fields"])
                     else:
                         with self.assertRaises(InvalidCall):
                             verify_call(body, c["signature"], SPEC["secret"], now=SPEC["now"])
@@ -24,6 +25,7 @@ class All(unittest.TestCase):
             with self.subTest(link):
                 if link["url"]:
                     self.assertEqual(connect_link(link["app"], link["player"]), link["url"])
+                    self.assertEqual(offerwall_link(link["app"], link["player"]), link["url"].replace("/connect/", "/wall/"))
                 else:
                     with self.assertRaises(ValueError):
                         connect_link(link["app"], link["player"])

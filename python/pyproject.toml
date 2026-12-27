@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "paidwork-connect"
-version = "1.0.0"
-description = "Paidwork Connect for Python servers: verify signed calls, build connect links."
+version = "1.1.0"
+description = "Paidwork Connect for Python servers: verify signed calls of Connect and the offerwall, build links."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

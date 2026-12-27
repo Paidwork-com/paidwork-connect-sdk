@@ -1,4 +1,4 @@
-// Package paidworkconnect verifies calls from Paidwork Connect and builds connect links.
+// Package paidworkconnect verifies calls from Paidwork Connect and the Paidwork offerwall, and builds links.
 package paidworkconnect
 
 import (
@@ -24,12 +24,38 @@ var ErrInvalidCall = errors.New("paidworkconnect: invalid call")
 
 // Call says what happened to one person of your app.
 type Call struct {
-	// Event is connected, active, disconnected or test. New names may be added: ignore the ones you do not know.
+	// Event of Connect is connected, active or disconnected. Of the offerwall: reward (add the coins) or reversal
+	// (take them back). Of both: test. New names may be added: ignore the ones you do not know.
 	Event string
 	// Player is your own ID of the person, as you put it in the link.
 	Player string
 	App    string
 	Time   string
+
+	// The fields below are empty in Connect calls.
+
+	// ID is the number of the call, the same when it is repeated. Give coins once per ID.
+	ID string
+	// Coins is how much of your currency, never negative, also in a reversal. With real money: cents.
+	Coins int64
+	// Currency is the name of your currency, or USD with real money.
+	Currency string
+	// Offer is the name of the offer.
+	Offer string
+	// OfferID is the same as in the API. Empty for surveys.
+	OfferID string
+	// Kind is game, survey or task; test for Send a test.
+	Kind string
+	// YourShareUSD is what you earned on this offer in US dollars, before the coins for the person, for example "1.400".
+	YourShareUSD string
+	// Country of the person as two letters.
+	Country string
+	// Amount is set with real money: what the person gets in US dollars, for example "0.98".
+	Amount string
+	// Reverses is set in a reversal: the ID of the reward that is taken back.
+	Reverses string
+	// Test is true only in test calls.
+	Test bool
 }
 
 var (
@@ -69,20 +95,53 @@ func VerifyCallAt(body []byte, signature, secret string, now time.Time) (Call, e
 		Player *string `json:"player"`
 		App    *string `json:"app"`
 		Time   *string `json:"time"`
+
+		ID           string `json:"id"`
+		Coins        *int64 `json:"coins"`
+		Currency     string `json:"currency"`
+		Offer        string `json:"offer"`
+		OfferID      string `json:"offer_id"`
+		Kind         string `json:"kind"`
+		YourShareUSD string `json:"your_share_usd"`
+		Country      string `json:"country"`
+		Amount       string `json:"amount"`
+		Reverses     string `json:"reverses"`
+		Test         bool   `json:"test"`
 	}
 	if err := json.Unmarshal(body, &d); err != nil || d.Event == nil || d.Player == nil || d.App == nil || d.Time == nil {
 		return Call{}, fmt.Errorf("%w: unexpected content", ErrInvalidCall)
 	}
-	return Call{Event: *d.Event, Player: *d.Player, App: *d.App, Time: *d.Time}, nil
+	c := Call{
+		Event: *d.Event, Player: *d.Player, App: *d.App, Time: *d.Time,
+		ID: d.ID, Currency: d.Currency, Offer: d.Offer, OfferID: d.OfferID, Kind: d.Kind, YourShareUSD: d.YourShareUSD,
+		Country: d.Country, Amount: d.Amount, Reverses: d.Reverses, Test: d.Test || *d.Event == "test",
+	}
+	if d.Coins != nil {
+		c.Coins = *d.Coins
+	}
+	// Coins without their number or their amount cannot be given once.
+	if c.Coins < 0 || ((c.Event == "reward" || c.Event == "reversal") && (c.ID == "" || d.Coins == nil)) {
+		return Call{}, fmt.Errorf("%w: unexpected content", ErrInvalidCall)
+	}
+	return c, nil
 }
 
 // Link returns the address of the connect page. The player is your own ID of the person, never a name or an email.
 func Link(app, player string) (string, error) {
+	return link("connect", app, player)
+}
+
+// OfferwallLink returns the address of your offerwall. For an iframe on your website add &in=frame.
+func OfferwallLink(app, player string) (string, error) {
+	return link("wall", app, player)
+}
+
+func link(page, app, player string) (string, error) {
 	if !appRe.MatchString(app) {
 		return "", errors.New(`paidworkconnect: app: copy it from your link, for example "blockfox"`)
 	}
 	if !playerRe.MatchString(player) {
 		return "", errors.New("paidworkconnect: player: use 1-100 letters, digits and _ . : -")
 	}
-	return "https://www.paidwork.com/connect/" + app + "?player=" + player, nil
+	return "https://www.paidwork.com/" + page + "/" + app + "?player=" + player, nil
 }

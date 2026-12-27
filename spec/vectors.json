@@ -1,5 +1,5 @@
 {
-    "about": "Shared by the tests of every language. The secret is made up.",
+    "about": "Shared by the tests of every language. The secret is made up. fields: what the library returns for a valid call.",
     "secret": "made-up-secret-for-tests",
     "now": 1798288200,
     "calls": [
@@ -9,7 +9,20 @@
             "signature": "t=1798288200,v1=e579eecfecdaf952cf256bc8e04e634445cbd835e596f18998b9e5fd079d98a6",
             "valid": true,
             "event": "connected",
-            "player": "88120"
+            "player": "88120",
+            "fields": {
+                "id": null,
+                "coins": null,
+                "currency": null,
+                "offer": null,
+                "offer_id": null,
+                "kind": null,
+                "your_share_usd": null,
+                "country": null,
+                "amount": null,
+                "reverses": null,
+                "test": false
+            }
         },
         {
             "name": "active",
@@ -17,7 +30,20 @@
             "signature": "t=1798288200,v1=c7d88a89a545e188f411231ed1cb5cc0e90f8045a52a68b3feb59b4256f4339e",
             "valid": true,
             "event": "active",
-            "player": "88120"
+            "player": "88120",
+            "fields": {
+                "id": null,
+                "coins": null,
+                "currency": null,
+                "offer": null,
+                "offer_id": null,
+                "kind": null,
+                "your_share_usd": null,
+                "country": null,
+                "amount": null,
+                "reverses": null,
+                "test": false
+            }
         },
         {
             "name": "disconnected",
@@ -25,7 +51,20 @@
             "signature": "t=1798288200,v1=3df391ce775f7f08a87bdee4434af565d2a7c7e7bfdcfbc5d07be27fb52872e3",
             "valid": true,
             "event": "disconnected",
-            "player": "88120"
+            "player": "88120",
+            "fields": {
+                "id": null,
+                "coins": null,
+                "currency": null,
+                "offer": null,
+                "offer_id": null,
+                "kind": null,
+                "your_share_usd": null,
+                "country": null,
+                "amount": null,
+                "reverses": null,
+                "test": false
+            }
         },
         {
             "name": "test call",
@@ -33,7 +72,20 @@
             "signature": "t=1798288200,v1=b64f2f2aaa876aa7f1c67905eed6b13fba61f781a83a26dc5978f4b02340b8c7",
             "valid": true,
             "event": "test",
-            "player": "test"
+            "player": "test",
+            "fields": {
+                "id": null,
+                "coins": null,
+                "currency": null,
+                "offer": null,
+                "offer_id": null,
+                "kind": null,
+                "your_share_usd": null,
+                "country": null,
+                "amount": null,
+                "reverses": null,
+                "test": true
+            }
         },
         {
             "name": "an event added later is passed on",
@@ -41,7 +93,20 @@
             "signature": "t=1798288200,v1=ae02856577c3de40dc71bb6e6e19f94968194e9087a483245ea2c98107aa868e",
             "valid": true,
             "event": "something_new",
-            "player": "88120"
+            "player": "88120",
+            "fields": {
+                "id": null,
+                "coins": null,
+                "currency": null,
+                "offer": null,
+                "offer_id": null,
+                "kind": null,
+                "your_share_usd": null,
+                "country": null,
+                "amount": null,
+                "reverses": null,
+                "test": false
+            }
         },
         {
             "name": "player with every allowed sign",
@@ -49,7 +114,20 @@
             "signature": "t=1798288200,v1=5d9fbb1c6e2a908559f730b51be70f8024747f08353879274a66616d24347b5c",
             "valid": true,
             "event": "connected",
-            "player": "a_B.c:9-Z"
+            "player": "a_B.c:9-Z",
+            "fields": {
+                "id": null,
+                "coins": null,
+                "currency": null,
+                "offer": null,
+                "offer_id": null,
+                "kind": null,
+                "your_share_usd": null,
+                "country": null,
+                "amount": null,
+                "reverses": null,
+                "test": false
+            }
         },
         {
             "name": "300 seconds old",
@@ -57,7 +135,20 @@
             "signature": "t=1798287900,v1=c2745dca6edc3fd765bbe354d1cb4c35cc9f6408f2dfcfe22fb50bb76ccb6210",
             "valid": true,
             "event": "connected",
-            "player": "88120"
+            "player": "88120",
+            "fields": {
+                "id": null,
+                "coins": null,
+                "currency": null,
+                "offer": null,
+                "offer_id": null,
+                "kind": null,
+                "your_share_usd": null,
+                "country": null,
+                "amount": null,
+                "reverses": null,
+                "test": false
+            }
         },
         {
             "name": "301 seconds old",
@@ -141,6 +232,222 @@
             "name": "signed, but the player is a number",
             "body": "{\"event\":\"connected\",\"player\":5,\"app\":\"a\",\"time\":\"x\"}",
             "signature": "t=1798288200,v1=a2c00f70067039a6b70baa6c16f46acd0d297fa222186a4c75b80fbcce2b9d0d",
+            "valid": false
+        },
+        {
+            "name": "offerwall: reward",
+            "body": "{\"event\":\"reward\",\"id\":\"ow_5512\",\"player\":\"88120\",\"coins\":980,\"currency\":\"coins\",\"offer\":\"Dragon Nook: level 10 \\\"\u017bar\\\"\",\"kind\":\"game\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"1.400\",\"offer_id\":\"k3Vd9\",\"country\":\"US\"}",
+            "signature": "t=1798288200,v1=538019cc6e067705c8ef6fa7d21f695d8666f2dfefbffc678c1107fb21b214a9",
+            "valid": true,
+            "event": "reward",
+            "player": "88120",
+            "fields": {
+                "id": "ow_5512",
+                "coins": 980,
+                "currency": "coins",
+                "offer": "Dragon Nook: level 10 \"\u017bar\"",
+                "offer_id": "k3Vd9",
+                "kind": "game",
+                "your_share_usd": "1.400",
+                "country": "US",
+                "amount": null,
+                "reverses": null,
+                "test": false
+            }
+        },
+        {
+            "name": "offerwall: reward for a survey, no offer_id and no country",
+            "body": "{\"event\":\"reward\",\"id\":\"ow_5513\",\"player\":\"88120\",\"coins\":336,\"currency\":\"coins\",\"offer\":\"Survey\",\"kind\":\"survey\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"0.480\",\"offer_id\":null,\"country\":null}",
+            "signature": "t=1798288200,v1=a02851d46a4484585a9a6bd62b206394eb6b89d2e7d3ecc38249612377c8bff9",
+            "valid": true,
+            "event": "reward",
+            "player": "88120",
+            "fields": {
+                "id": "ow_5513",
+                "coins": 336,
+                "currency": "coins",
+                "offer": "Survey",
+                "offer_id": null,
+                "kind": "survey",
+                "your_share_usd": "0.480",
+                "country": null,
+                "amount": null,
+                "reverses": null,
+                "test": false
+            }
+        },
+        {
+            "name": "offerwall: reward in real money",
+            "body": "{\"event\":\"reward\",\"id\":\"ow_5512\",\"player\":\"88120\",\"coins\":98,\"currency\":\"USD\",\"offer\":\"Dragon Nook: level 10 \\\"\u017bar\\\"\",\"kind\":\"game\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"1.400\",\"offer_id\":\"k3Vd9\",\"country\":\"US\",\"amount\":\"0.98\"}",
+            "signature": "t=1798288200,v1=2c88b798011f3fce500542819496c9bef0fa16469d61f125af6e79e1b708befe",
+            "valid": true,
+            "event": "reward",
+            "player": "88120",
+            "fields": {
+                "id": "ow_5512",
+                "coins": 98,
+                "currency": "USD",
+                "offer": "Dragon Nook: level 10 \"\u017bar\"",
+                "offer_id": "k3Vd9",
+                "kind": "game",
+                "your_share_usd": "1.400",
+                "country": "US",
+                "amount": "0.98",
+                "reverses": null,
+                "test": false
+            }
+        },
+        {
+            "name": "offerwall: reward of zero coins",
+            "body": "{\"event\":\"reward\",\"id\":\"ow_5512\",\"player\":\"88120\",\"coins\":0,\"currency\":\"coins\",\"offer\":\"Dragon Nook: level 10 \\\"\u017bar\\\"\",\"kind\":\"game\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"0.000\",\"offer_id\":\"k3Vd9\",\"country\":\"US\"}",
+            "signature": "t=1798288200,v1=c26d85031feb4189895c5895abf29fa0a2120a509b67e357e8031ac4bf9c623c",
+            "valid": true,
+            "event": "reward",
+            "player": "88120",
+            "fields": {
+                "id": "ow_5512",
+                "coins": 0,
+                "currency": "coins",
+                "offer": "Dragon Nook: level 10 \"\u017bar\"",
+                "offer_id": "k3Vd9",
+                "kind": "game",
+                "your_share_usd": "0.000",
+                "country": "US",
+                "amount": null,
+                "reverses": null,
+                "test": false
+            }
+        },
+        {
+            "name": "offerwall: reversal",
+            "body": "{\"event\":\"reversal\",\"id\":\"ow_5530\",\"player\":\"88120\",\"coins\":980,\"currency\":\"coins\",\"offer\":\"Dragon Nook: level 10 \\\"\u017bar\\\"\",\"kind\":\"game\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"1.400\",\"offer_id\":\"k3Vd9\",\"country\":\"US\",\"reverses\":\"ow_5512\"}",
+            "signature": "t=1798288200,v1=b5e203ac738693423ba850690a174d6d5b32c4350b23ece423dc8f2c47e223cb",
+            "valid": true,
+            "event": "reversal",
+            "player": "88120",
+            "fields": {
+                "id": "ow_5530",
+                "coins": 980,
+                "currency": "coins",
+                "offer": "Dragon Nook: level 10 \"\u017bar\"",
+                "offer_id": "k3Vd9",
+                "kind": "game",
+                "your_share_usd": "1.400",
+                "country": "US",
+                "amount": null,
+                "reverses": "ow_5512",
+                "test": false
+            }
+        },
+        {
+            "name": "offerwall: reward of the test player",
+            "body": "{\"event\":\"reward\",\"id\":\"ow_5512\",\"player\":\"paidwork-test\",\"coins\":980,\"currency\":\"coins\",\"offer\":\"Dragon Nook: level 10 \\\"\u017bar\\\"\",\"kind\":\"game\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"1.400\",\"offer_id\":\"k3Vd9\",\"country\":\"US\",\"test\":true}",
+            "signature": "t=1798288200,v1=e9888db10e19b83dd13bef2656e6a04628752b6f0273f1e4a74ac8962dcd8d70",
+            "valid": true,
+            "event": "reward",
+            "player": "paidwork-test",
+            "fields": {
+                "id": "ow_5512",
+                "coins": 980,
+                "currency": "coins",
+                "offer": "Dragon Nook: level 10 \"\u017bar\"",
+                "offer_id": "k3Vd9",
+                "kind": "game",
+                "your_share_usd": "1.400",
+                "country": "US",
+                "amount": null,
+                "reverses": null,
+                "test": true
+            }
+        },
+        {
+            "name": "offerwall: Send a test",
+            "body": "{\"event\":\"test\",\"id\":\"ow_5514\",\"player\":\"test\",\"coins\":100,\"currency\":\"coins\",\"offer\":\"Test\",\"kind\":\"test\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"1.000\",\"offer_id\":null,\"country\":null,\"test\":true}",
+            "signature": "t=1798288200,v1=b918f8d66d597163f6f32d34379f4f00903c9ed8e6b0e9f6f85b855db85f0586",
+            "valid": true,
+            "event": "test",
+            "player": "test",
+            "fields": {
+                "id": "ow_5514",
+                "coins": 100,
+                "currency": "coins",
+                "offer": "Test",
+                "offer_id": null,
+                "kind": "test",
+                "your_share_usd": "1.000",
+                "country": null,
+                "amount": null,
+                "reverses": null,
+                "test": true
+            }
+        },
+        {
+            "name": "offerwall: a field added later changes nothing",
+            "body": "{\"event\":\"reward\",\"id\":\"ow_5512\",\"player\":\"88120\",\"coins\":980,\"currency\":\"coins\",\"offer\":\"Dragon Nook: level 10 \\\"\u017bar\\\"\",\"kind\":\"game\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"1.400\",\"offer_id\":\"k3Vd9\",\"country\":\"US\",\"something_new\":{\"a\":[1,2]}}",
+            "signature": "t=1798288200,v1=0d1de9d253b789f7d7b6805e8c79a80a0777dae176481f0e93dd855e259075f9",
+            "valid": true,
+            "event": "reward",
+            "player": "88120",
+            "fields": {
+                "id": "ow_5512",
+                "coins": 980,
+                "currency": "coins",
+                "offer": "Dragon Nook: level 10 \"\u017bar\"",
+                "offer_id": "k3Vd9",
+                "kind": "game",
+                "your_share_usd": "1.400",
+                "country": "US",
+                "amount": null,
+                "reverses": null,
+                "test": false
+            }
+        },
+        {
+            "name": "offerwall: reward without an id",
+            "body": "{\"event\":\"reward\",\"player\":\"88120\",\"coins\":980,\"currency\":\"coins\",\"offer\":\"Dragon Nook: level 10 \\\"\u017bar\\\"\",\"kind\":\"game\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"1.400\",\"offer_id\":\"k3Vd9\",\"country\":\"US\"}",
+            "signature": "t=1798288200,v1=3975d6ef48c9b7d27f0747a6d660fb1cd2bc9632807dbbe629148666593865fe",
+            "valid": false
+        },
+        {
+            "name": "offerwall: reward with an empty id",
+            "body": "{\"event\":\"reward\",\"id\":\"\",\"player\":\"88120\",\"coins\":980,\"currency\":\"coins\",\"offer\":\"Dragon Nook: level 10 \\\"\u017bar\\\"\",\"kind\":\"game\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"1.400\",\"offer_id\":\"k3Vd9\",\"country\":\"US\"}",
+            "signature": "t=1798288200,v1=d576d980d4a178ae8094273cffd11ac13b6f7185dfe8280636c4092db7e585ba",
+            "valid": false
+        },
+        {
+            "name": "offerwall: reward without coins",
+            "body": "{\"event\":\"reward\",\"id\":\"ow_5512\",\"player\":\"88120\",\"currency\":\"coins\",\"offer\":\"Dragon Nook: level 10 \\\"\u017bar\\\"\",\"kind\":\"game\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"1.400\",\"offer_id\":\"k3Vd9\",\"country\":\"US\"}",
+            "signature": "t=1798288200,v1=9f158ec052a3976f40bc5b91524e5ee607bb68a38c1b41c5ff36e5eeb402327d",
+            "valid": false
+        },
+        {
+            "name": "offerwall: coins as text",
+            "body": "{\"event\":\"reward\",\"id\":\"ow_5512\",\"player\":\"88120\",\"coins\":\"980\",\"currency\":\"coins\",\"offer\":\"Dragon Nook: level 10 \\\"\u017bar\\\"\",\"kind\":\"game\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"1.400\",\"offer_id\":\"k3Vd9\",\"country\":\"US\"}",
+            "signature": "t=1798288200,v1=74faeda6b630e7bcf2ea13f34471c53d9525627fd12c8f3b2a0da83079aabe58",
+            "valid": false
+        },
+        {
+            "name": "offerwall: negative coins",
+            "body": "{\"event\":\"reward\",\"id\":\"ow_5512\",\"player\":\"88120\",\"coins\":-980,\"currency\":\"coins\",\"offer\":\"Dragon Nook: level 10 \\\"\u017bar\\\"\",\"kind\":\"game\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"1.400\",\"offer_id\":\"k3Vd9\",\"country\":\"US\"}",
+            "signature": "t=1798288200,v1=4a50bd678662381dbb13e9f3c9f248842396bc58c682a59b839e6d6b84e8d788",
+            "valid": false
+        },
+        {
+            "name": "offerwall: half a coin",
+            "body": "{\"event\":\"reward\",\"id\":\"ow_5512\",\"player\":\"88120\",\"coins\":9.5,\"currency\":\"coins\",\"offer\":\"Dragon Nook: level 10 \\\"\u017bar\\\"\",\"kind\":\"game\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"1.400\",\"offer_id\":\"k3Vd9\",\"country\":\"US\"}",
+            "signature": "t=1798288200,v1=21d9847b00af2c8c3221d0f20ead1833f1a1211349845c32506c500db46a7be0",
+            "valid": false
+        },
+        {
+            "name": "offerwall: id as a number",
+            "body": "{\"event\":\"reward\",\"id\":5512,\"player\":\"88120\",\"coins\":980,\"currency\":\"coins\",\"offer\":\"Dragon Nook: level 10 \\\"\u017bar\\\"\",\"kind\":\"game\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"1.400\",\"offer_id\":\"k3Vd9\",\"country\":\"US\"}",
+            "signature": "t=1798288200,v1=89c441e15938c5351370bb4edbd3f22f542882ab1d0cec077312faeb75754232",
+            "valid": false
+        },
+        {
+            "name": "offerwall: reversal without coins",
+            "body": "{\"event\":\"reversal\",\"id\":\"ow_5512\",\"player\":\"88120\",\"currency\":\"coins\",\"offer\":\"Dragon Nook: level 10 \\\"\u017bar\\\"\",\"kind\":\"game\",\"app\":\"blockfox\",\"time\":\"2026-12-26T12:30:00+00:00\",\"your_share_usd\":\"1.400\",\"offer_id\":\"k3Vd9\",\"country\":\"US\",\"reverses\":\"ow_5512\"}",
+            "signature": "t=1798288200,v1=7db060d57e29a63f90a5b3c9281ffb5ab1fdc76da10e4c47fdb66c8845bc0064",
             "valid": false
         }
     ],

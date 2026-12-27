@@ -16,16 +16,18 @@
 
 Add one button to your app or game. People connect a [Paidwork](https://www.paidwork.com) account and get your reward, and you are paid for each new person who becomes active: $2.00, $0.80 or $0.30 by country, as Paidwork Ads balance. [How it works and who can join](https://ads.paidwork.com/connect).
 
+It also works with the [Paidwork offerwall](https://ads.paidwork.com/offerwall): a page of games, surveys and tasks with rewards in your own currency.
+
 The SDK has two small parts:
 
-1. **In your app:** open the connect page for a person.
+1. **In your app:** open the connect page or your offerwall for a person.
 2. **On your server:** check our signed call and give the reward.
 
 It collects nothing: no device identifiers, no analytics, no permissions.
 
 ## Before you start
 
-Send your app for approval under [Connect](https://ads.paidwork.com/connect-app) in the Paidwork Ads dashboard. You get your app's name for the link (`blockfox` below) and a secret for your server.
+Add your app under [Connect or Offerwall](https://ads.paidwork.com/connect-app) in the Paidwork Ads dashboard. You get your app's name for the link (`blockfox` below) and a secret for your server.
 
 `player` is your own ID of the person: 1-100 letters, digits and `_ . : -`. Never a name or an email.
 
@@ -34,7 +36,7 @@ Send your app for approval under [Connect](https://ads.paidwork.com/connect-app)
 | Platform | Folder | Install |
 |---|---|---|
 | Flutter | [flutter](flutter) | [pub.dev](https://pub.dev/packages/paidwork_connect), see below |
-| Android | [android](android) | JitPack `com.github.Paidwork-com.paidwork-connect-sdk:android:1.0.0` |
+| Android | [android](android) | JitPack `com.github.Paidwork-com.paidwork-connect-sdk:android:1.1.0` |
 | iOS | [ios](ios) | Swift Package Manager, this repository's address |
 | Unity | [unity](unity) | Package Manager, git URL |
 | React Native | [js](js) | npm `paidwork-connect` |
@@ -44,7 +46,7 @@ Send your app for approval under [Connect](https://ads.paidwork.com/connect-app)
 
 ```yaml
 dependencies:
-  paidwork_connect: ^1.0.0
+  paidwork_connect: ^1.1.0
 ```
 
 ```dart
@@ -65,7 +67,7 @@ FilledButton(
 maven("https://jitpack.io")
 
 // build.gradle.kts
-implementation("com.github.Paidwork-com.paidwork-connect-sdk:android:1.0.0")
+implementation("com.github.Paidwork-com.paidwork-connect-sdk:android:1.1.0")
 
 // your button
 PaidworkConnect.open(this, "blockfox", player.id)
@@ -82,7 +84,7 @@ Button("Connect Paidwork, get 500 coins") {
 ```
 
 **Unity** (2021.3 and later). In Package Manager: Add package from git URL:
-`https://github.com/Paidwork-com/paidwork-connect-sdk.git?path=/unity#1.0.0`
+`https://github.com/Paidwork-com/paidwork-connect-sdk.git?path=/unity#1.1.0`
 
 ```csharp
 using Paidwork.Connect;
@@ -103,16 +105,28 @@ import { openConnect } from 'paidwork-connect/react-native';
 ```html
 <button id="connect">Connect Paidwork, get 500 coins</button>
 <script type="module">
-  import { openConnect } from 'https://cdn.jsdelivr.net/gh/Paidwork-com/paidwork-connect-sdk@1.0.0/js/index.js';
+  import { openConnect } from 'https://cdn.jsdelivr.net/gh/Paidwork-com/paidwork-connect-sdk@1.1.0/js/index.js';
   document.getElementById('connect').onclick = () => openConnect('blockfox', '88120');
 </script>
 ```
 
 Another language or engine? Open `https://www.paidwork.com/connect/<your app>?player=<your ID>` in the browser. That is all the button does.
 
+### Your offerwall
+
+| Platform | Open it |
+|---|---|
+| Flutter | `connect.openOfferwall(player.id)` |
+| Android | `PaidworkConnect.openOfferwall(this, "blockfox", player.id)` |
+| iOS | `try await PaidworkConnect.openOfferwall(app: "blockfox", player: player.id)` |
+| Unity | `PaidworkConnect.OpenOfferwall("blockfox", player.Id)` |
+| React Native, web | `openOfferwall('blockfox', player.id)` |
+
+It opens `https://www.paidwork.com/wall/<your app>?player=<your ID>` in the browser. For an iframe on your website: `offerwallLink('blockfox', player.id, { inFrame: true })`. For a web view, see [what it needs](https://ads.paidwork.com/developers/offerwall-app).
+
 ## 2. On your server
 
-We send a POST with JSON for every event:
+We send a POST with JSON for every event. Connect:
 
 ```json
 {"event":"connected","player":"88120","app":"blockfox","time":"2026-12-26T12:00:00+00:00"}
@@ -125,12 +139,26 @@ We send a POST with JSON for every event:
 | `disconnected` | The person disconnected your app. You get no more events about them |
 | `test` | You pressed "Send a test" in the dashboard |
 
+Offerwall:
+
+```json
+{"event":"reward","id":"ow_5512","player":"88120","coins":980,"currency":"coins","offer":"Dragon Nook: level 10","kind":"game","app":"blockfox","time":"2026-12-27T12:00:00+00:00","your_share_usd":"1.400","offer_id":"k3Vd9","country":"US"}
+```
+
+| Event | Meaning |
+|---|---|
+| `reward` | Add `coins` to the person, once per `id` |
+| `reversal` | An earlier reward was taken back: take `coins` away, once per `id`. `reverses` is the id of the reward |
+| `test` | You pressed "Send a test" in the dashboard |
+
+The library returns all of these fields; in Connect calls the offerwall ones are empty. [What each field means](https://ads.paidwork.com/developers/offerwall-rewards).
+
 Ignore events you do not know: new ones may be added.
 
 **Three rules**
 
 - Give the reward only from this call, never from your app. The app cannot know whether the person really connected.
-- The same event can come more than once. Remember which players already got the reward.
+- The same event can come more than once. Connect: remember which players already got the reward. Offerwall: remember the `id` of every call.
 - Answer 200 within 8 seconds. Anything else is sent again for about two days.
 
 Pass the **raw request body**, not parsed JSON, and keep the secret on the server.
@@ -153,6 +181,15 @@ app.post('/paidwork', express.raw({ type: 'application/json' }), async (req, res
   res.sendStatus(200);
 });
 ```
+
+**Offerwall.** The same function checks its calls. Give coins once per `id`:
+
+```js
+if (call.event === 'reward') await addCoinsOnce(call.id, call.player, call.coins);
+if (call.event === 'reversal') await takeCoinsBackOnce(call.id, call.player, call.coins); // call.reverses is the id of the reward
+```
+
+The names in the other languages: `offerId` and `yourShareUsd` in JavaScript, PHP and Java, `offer_id` and `your_share_usd` in Python and Ruby, `OfferID` and `YourShareUSD` in Go, `OfferId` and `YourShareUsd` in C#.
 
 **PHP** ([php](php), PHP 8.1 and later)
 
@@ -195,7 +232,7 @@ async def paidwork(request: Request):
 **Go** ([go](go), 1.22 and later)
 
 ```
-go get github.com/Paidwork-com/paidwork-connect-sdk/go@v1.0.0
+go get github.com/Paidwork-com/paidwork-connect-sdk/go@v1.1.0
 ```
 
 ```go
@@ -206,7 +243,7 @@ if errors.Is(err, paidworkconnect.ErrInvalidCall) {
 }
 ```
 
-**Java and Kotlin** ([java](java), 11 and later): JitPack `com.github.Paidwork-com.paidwork-connect-sdk:java:1.0.0`
+**Java and Kotlin** ([java](java), 11 and later): JitPack `com.github.Paidwork-com.paidwork-connect-sdk:java:1.1.0`
 
 ```java
 Call call = Call.verify(body, request.getHeader("Paidwork-Signature"), secret); // throws InvalidCallException

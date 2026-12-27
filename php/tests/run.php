@@ -20,14 +20,19 @@ $throws = static function (string $class, callable $f): bool {
     }
     return false;
 };
+$fields = static fn (Call $c): array => [
+    'id' => $c->id, 'coins' => $c->coins, 'currency' => $c->currency, 'offer' => $c->offer, 'offer_id' => $c->offerId, 'kind' => $c->kind,
+    'your_share_usd' => $c->yourShareUsd, 'country' => $c->country, 'amount' => $c->amount, 'reverses' => $c->reverses, 'test' => $c->test,
+];
 foreach ($spec['calls'] as $c) {
     $run = static fn (): Call => Call::verify($c['body'], $c['signature'], $spec['secret'], $spec['now']);
-    $check('call: ' . $c['name'], $c['valid'] ? $run()->event === $c['event'] && $run()->player === $c['player'] : $throws(InvalidCall::class, $run));
+    $check('call: ' . $c['name'], $c['valid'] ? $run()->event === $c['event'] && $run()->player === $c['player'] && $fields($run()) === $c['fields'] : $throws(InvalidCall::class, $run));
 }
 foreach ($spec['links'] as $l) {
     $run = static fn (): string => Link::for($l['app'], $l['player']);
-    $check('link: ' . json_encode([$l['app'], $l['player']]), $l['url'] !== null ? $run() === $l['url'] : $throws(\InvalidArgumentException::class, $run));
+    $check('link: ' . json_encode([$l['app'], $l['player']]), $l['url'] !== null ? $run() === $l['url'] && Link::offerwall($l['app'], $l['player']) === str_replace('/connect/', '/wall/', $l['url']) : $throws(\InvalidArgumentException::class, $run));
 }
+$check('iframe', Link::offerwall('blockfox', '1', true) === 'https://www.paidwork.com/wall/blockfox?player=1&in=frame');
 $check('no header', $throws(InvalidCall::class, static fn () => Call::verify('{}', null, 'x')));
 $check('empty secret', $throws(\InvalidArgumentException::class, static fn () => Call::verify('{}', null, '')));
 exit($bad === 0 ? 0 : 1);

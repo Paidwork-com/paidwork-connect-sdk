@@ -40,9 +40,23 @@ export function verifyCall(body, signature, secret, options = {}) {
   } catch {
     throw new InvalidCallError('not JSON');
   }
-  const { event, player, app, time } = call ?? {};
-  if (![event, player, app, time].every((v) => typeof v === 'string')) {
+  const d = call ?? {};
+  const { event, player, app, time } = d;
+  const text = [d.id, d.currency, d.offer, d.offer_id, d.kind, d.your_share_usd, d.country, d.amount, d.reverses];
+  const coins = d.coins ?? null;
+  if (
+    ![event, player, app, time].every((v) => typeof v === 'string') ||
+    !text.every((v) => v === undefined || v === null || typeof v === 'string') ||
+    !(coins === null || (Number.isSafeInteger(coins) && coins >= 0)) ||
+    // Coins without their number or their amount cannot be given once.
+    ((event === 'reward' || event === 'reversal') && (!d.id || coins === null))
+  ) {
     throw new InvalidCallError('unexpected content');
   }
-  return { event, player, app, time };
+  const [id, currency, offer, offerId, kind, yourShareUsd, country, amount, reverses] = text.map((v) => v ?? null);
+  return {
+    event, player, app, time,
+    id, coins, currency, offer, offerId, kind, yourShareUsd, country, amount, reverses,
+    test: event === 'test' || d.test === true,
+  };
 }

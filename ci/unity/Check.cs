@@ -19,17 +19,19 @@ public static class Check
         int bad = 0, n = 0;
         foreach (var l in JsonDocument.Parse(File.ReadAllText("spec/vectors.json")).RootElement.GetProperty("links").EnumerateArray())
         {
-            string got = null;
+            string got = null, wall = null;
             try
             {
                 PaidworkConnect.Open(l.GetProperty("app").GetString(), l.GetProperty("player").GetString());
                 got = UnityEngine.Application.Opened;
+                PaidworkConnect.OpenOfferwall(l.GetProperty("app").GetString(), l.GetProperty("player").GetString());
+                wall = UnityEngine.Application.Opened;
             }
             catch (ArgumentException)
             {
             }
             n++;
-            if (got != l.GetProperty("url").GetString())
+            if (got != l.GetProperty("url").GetString() || wall != got?.Replace("/connect/", "/wall/"))
             {
                 bad++;
                 Console.WriteLine("FAIL " + l);

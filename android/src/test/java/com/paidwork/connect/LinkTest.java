@@ -27,6 +27,7 @@ public class LinkTest {
                 assertThrows(l.toString(), IllegalArgumentException.class, () -> PaidworkConnect.link(app, player));
             } else {
                 assertEquals(l.get("url").getAsString(), PaidworkConnect.link(app, player));
+                assertEquals(l.get("url").getAsString().replace("/connect/", "/wall/"), PaidworkConnect.offerwallLink(app, player));
             }
         }
     }

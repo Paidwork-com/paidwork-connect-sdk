@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { connectLink, openConnect } from '../index.js';
+import { connectLink, offerwallLink, openConnect, openOfferwall } from '../index.js';
 import { InvalidCallError, verifyCall } from '../server.js';
 
 const spec = JSON.parse(readFileSync(new URL('../../spec/vectors.json', import.meta.url), 'utf8'));
@@ -14,6 +14,8 @@ for (const c of spec.calls) {
         const call = run();
         assert.equal(call.event, c.event);
         assert.equal(call.player, c.player);
+        const { id, coins, currency, offer, offerId, kind, yourShareUsd, country, amount, reverses, test } = call;
+        assert.deepEqual({ id, coins, currency, offer, offer_id: offerId, kind, your_share_usd: yourShareUsd, country, amount, reverses, test }, c.fields);
       } else {
         assert.throws(run, InvalidCallError);
       }
@@ -22,9 +24,15 @@ for (const c of spec.calls) {
 }
 test('links', () => {
   for (const l of spec.links) {
-    if (l.url) assert.equal(connectLink(l.app, l.player), l.url);
-    else assert.throws(() => connectLink(l.app, l.player), TypeError, JSON.stringify(l));
+    if (l.url) {
+      assert.equal(connectLink(l.app, l.player), l.url);
+      assert.equal(offerwallLink(l.app, l.player), l.url.replace('/connect/', '/wall/'));
+    } else {
+      assert.throws(() => connectLink(l.app, l.player), TypeError, JSON.stringify(l));
+      assert.throws(() => offerwallLink(l.app, l.player), TypeError, JSON.stringify(l));
+    }
   }
+  assert.equal(offerwallLink('blockfox', '1', { inFrame: true }), 'https://www.paidwork.com/wall/blockfox?player=1&in=frame');
 });
 test('no header, empty secret, parsed body', () => {
   const c = spec.calls[0];
@@ -36,5 +44,9 @@ test('opens a new tab', () => {
   const opened = [];
   globalThis.window = { open: (...a) => opened.push(a) };
   openConnect('blockfox', '1');
-  assert.deepEqual(opened, [['https://www.paidwork.com/connect/blockfox?player=1', '_blank', 'noopener']]);
+  openOfferwall('blockfox', '1');
+  assert.deepEqual(opened, [
+    ['https://www.paidwork.com/connect/blockfox?player=1', '_blank', 'noopener'],
+    ['https://www.paidwork.com/wall/blockfox?player=1', '_blank', 'noopener'],
+  ]);
 });

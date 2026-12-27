@@ -7,7 +7,7 @@ import android.content.Intent;
 import android.net.Uri;
 import java.util.regex.Pattern;
 
-/** Opens the page where a person connects a Paidwork account. Your server learns the result. */
+/** Opens the page where a person connects a Paidwork account, and your offerwall. Your server learns the result. */
 public final class PaidworkConnect {
     private static final Pattern APP = Pattern.compile("[a-z0-9-]{2,40}");
     private static final Pattern PLAYER = Pattern.compile("[A-Za-z0-9_.:-]{1,100}");
@@ -22,13 +22,22 @@ public final class PaidworkConnect {
      * @throws IllegalArgumentException when app or player cannot be used
      */
     public static String link(String app, String player) {
+        return link("connect", app, player);
+    }
+
+    /** The address of your offerwall, with the same rules as {@link #link(String, String)}. */
+    public static String offerwallLink(String app, String player) {
+        return link("wall", app, player);
+    }
+
+    private static String link(String page, String app, String player) {
         if (app == null || !APP.matcher(app).matches()) {
             throw new IllegalArgumentException("app: copy it from your link, for example \"blockfox\"");
         }
         if (player == null || !PLAYER.matcher(player).matches()) {
             throw new IllegalArgumentException("player: use 1-100 letters, digits and _ . : -");
         }
-        return "https://www.paidwork.com/connect/" + app + "?player=" + player;
+        return "https://www.paidwork.com/" + page + "/" + app + "?player=" + player;
     }
 
     /**
@@ -37,7 +46,20 @@ public final class PaidworkConnect {
      * @return false when the phone has no browser
      */
     public static boolean open(Context context, String app, String player) {
-        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(link(app, player)));
+        return browse(context, link(app, player));
+    }
+
+    /**
+     * Opens your offerwall in the browser.
+     *
+     * @return false when the phone has no browser
+     */
+    public static boolean openOfferwall(Context context, String app, String player) {
+        return browse(context, offerwallLink(app, player));
+    }
+
+    private static boolean browse(Context context, String link) {
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(link));
         if (!(context instanceof Activity)) {
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         }

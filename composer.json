@@ -1,6 +1,6 @@
 {
     "name": "paidwork/connect",
-    "description": "Paidwork Connect for PHP servers: verify signed calls, build connect links.",
+    "description": "Paidwork Connect for PHP servers: verify signed calls of Connect and the offerwall, build links.",
     "type": "library",
     "keywords": ["paidwork", "connect", "rewards", "webhook"],
     "homepage": "https://ads.paidwork.com/connect",

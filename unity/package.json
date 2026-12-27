@@ -1,6 +1,6 @@
 {
   "name": "com.paidwork.connect",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "displayName": "Paidwork Connect",
   "description": "A button in your game that lets players connect a Paidwork account and get your reward.",
   "unity": "2021.3",

@@ -9,6 +9,12 @@ permissions:
   contents: read
 
 jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: node ci/badges.mjs --check
+
   js:
     runs-on: ubuntu-latest
     strategy:

@@ -124,6 +124,8 @@ Another language or engine? Open `https://www.paidwork.com/connect/<your app>?pl
 
 It opens `https://www.paidwork.com/wall/<your app>?player=<your ID>` in the browser. For an iframe on your website: `offerwallLink('blockfox', player.id, { inFrame: true })`. For a web view, see [what it needs](https://ads.paidwork.com/developers/offerwall-app).
 
+If your IDs can be guessed, for example member numbers, turn on signed links in the dashboard. Your server then makes the link, because it needs `sig`: [how to sign it](https://ads.paidwork.com/developers/offerwall-app#offerwall-signed). The functions above open the link without `sig`, so let the app open the finished link from your server.
+
 ## 2. On your server
 
 We send a POST with JSON for every event. Connect:
